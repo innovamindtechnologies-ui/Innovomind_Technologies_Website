@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Innovamind Technologies</title>
+  <link rel="icon" href="IMG/LOGO.jpeg" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    :root {
+      --primary-color: #6c63ff;
+      --primary-dark: #4b3cb8;
+      --secondary-color: #ff6b6b;
+      --text-color: #222;
+      --light-bg: #f7f8fc;
+      --white: #fff;
+      --shadow: 0 4px 20px rgba(0,0,0,0.08);
+      --transition: all 0.3s ease;
+    }
+header {
+  background: linear-gradient(90deg, #d28388, #a9eeb7);
+}
+
+    body {
+      background-color: var(--light-bg);
+      color: var(--text-color);
+      overflow-x: hidden;
+    }
+
+    /* Header Styles */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 60px;
+      background-color: var(--white);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      animation: fadeInDown 0.8s ease;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition);
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .logo img {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      transition: var(--transition);
+    }
+
+    .logo h1 {
+      font-size: 1.4rem;
+      color: var(--text-color);
+      transition: var(--transition);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav ul li {
+      position: relative;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-color);
+      font-weight: 500;
+      transition: var(--transition);
+      padding: 5px 0;
+      position: relative;
+    }
+
+    nav ul li a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--primary-color);
+      transition: var(--transition);
+    }
+
+    nav ul li a:hover {
+      color: var(--primary-color);
+    }
+
+    nav ul li a:hover:after {
+      width: 100%;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--text-color);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mobile-menu-btn:hover {
+      color: var(--primary-color);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 150px 20px;
+      background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,202.7C672,203,768,181,864,181.3C960,181,1056,203,1152,213.3C1248,224,1344,224,1392,224L1440,224L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+      background-size: cover;
+      background-position: center;
+      animation: wave 15s linear infinite;
+    }
+
+    @keyframes wave {
+      0% {
+        transform: translateX(0) translateY(0);
+      }
+      50% {
+        transform: translateX(-25%) translateY(-10px);
+      }
+      100% {
+        transform: translateX(0) translateY(0);
+      }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 30px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .taglines {
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .taglines p {
+      animation: fadeIn 1s ease forwards;
+      opacity: 0;
+    }
+
+    .taglines p:nth-child(1) {
+      animation-delay: 0.5s;
+    }
+
+    .taglines p:nth-child(2) {
+      animation-delay: 1s;
+    }
+
+    .taglines p:nth-child(3) {
+      animation-delay: 1.5s;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: var(--white);
+      color: var(--primary-dark);
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .btn:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 100%;
+      background: var(--primary-color);
+      transition: var(--transition);
+      z-index: -1;
+    }
+
+    .btn:hover {
+      color: var(--white);
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(0,0,0,0.15);
+    }
+
+    .btn:hover:before {
+      width: 100%;
+    }
+
+    /* About Preview Section */
+    .about-preview {
+      padding: 100px 60px;
+      text-align: center;
+      background-color: var(--white);
+      position: relative;
+    }
+
+    .about-preview h3 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      position: relative;
+      display: inline-block;
+    }
+
+    .about-preview h3:after {
+      content: '';
+      position: absolute;
+      width: 50%;
+      height: 3px;
+      background: var(--primary-color);
+      bottom: -10px;
+      left: 25%;
+      border-radius: 10px;
+    }
+
+    .about-preview p {
+      font-size: 1.1rem;
+      color: #555;
+      max-width: 800px;
+      margin: 30px auto 0;
+      line-height: 1.7;
+    }
+/* ======== PRICING SECTION ======== */
+nav ul li a.highlight {
+  color: #6c63ff;
+  font-weight: 600;
+  border-bottom: 2px solid #6c63ff;
+}
+
+.pricing {
+  padding: 80px 50px;
+  background: #f9f9ff;
+  text-align: center;
+}
+
+.pricing .section-title {
+  font-size: 2.5rem;
+  color: #4b3cb8;
+  margin-bottom: 10px;
+}
+
+.pricing .section-subtitle {
+  color: #555;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+.pricing-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.price-card {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 40px 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.price-card h3 {
+  font-size: 1.5rem;
+  color: #2b2b52;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #6c63ff;
+  margin: 15px 0;
+}
+
+.price span {
+  font-size: 1.2rem;
+  vertical-align: super;
+}
+
+.price-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.price-card ul li {
+  color: #555;
+  margin: 10px 0;
+  font-size: 0.95rem;
+}
+
+.price-btn {
+  display: inline-block;
+  background: #6c63ff;
+  color: #fff;
+  padding: 10px 25px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.price-btn:hover {
+  background: #4b3cb8;
+}
+
+.price-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Highlight the middle card */
+.price-card.popular {
+  background: linear-gradient(135deg, #6c63ff, #4b3cb8);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.price-card.popular h3,
+.price-card.popular ul li,
+.price-card.popular .price {
+  color: #fff;
+}
+
+.price-card.popular .price-btn {
+  background: #fff;
+  color: #4b3cb8;
+}
+
+.price-card.popular .price-btn:hover {
+  background: #ffcc00;
+  color: #2b2b52;
+}
+
+    /* ======== DOMAINS SECTION ======== */
+.domains {
+  padding: 80px 50px;
+  background: #f9f9ff;
+  text-align: center;
+}
+
+.domains .section-title {
+  font-size: 2.5rem;
+  color: #4b3cb8;
+  margin-bottom: 10px;
+}
+
+.domains .section-subtitle {
+  color: #555;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+.domain-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.domain-card {
+  background: #ffffff;
+  border-radius: 15px;
+  padding: 30px 20px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.domain-card i {
+  font-size: 2.5rem;
+  color: #6c63ff;
+  margin-bottom: 15px;
+}
+
+.domain-card h3 {
+  font-size: 1.3rem;
+  color: #2b2b52;
+  margin-bottom: 10px;
+}
+
+.domain-card p {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.domain-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* ======== WHAT WE OFFER SECTION ======== */
+.offers {
+  padding: 80px 50px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.offers .section-title {
+  font-size: 2.5rem;
+  color: #4b3cb8;
+  margin-bottom: 10px;
+}
+
+.offers .section-subtitle {
+  color: #555;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+}
+
+.offer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.offer-card {
+  background: #f9f9ff;
+  border-radius: 15px;
+  padding: 40px 25px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  cursor: default;
+}
+
+.offer-card i {
+  font-size: 2.8rem;
+  color: #6c63ff;
+  margin-bottom: 15px;
+}
+
+.offer-card h3 {
+  font-size: 1.4rem;
+  color: #2b2b52;
+  margin-bottom: 12px;
+}
+
+.offer-card p {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.offer-card:hover {
+  transform: translateY(-10px);
+  background: #6c63ff;
+  color: #fff;
+  box-shadow: 0 6px 25px rgba(108, 99, 255, 0.3);
+}
+
+.offer-card:hover i {
+  color: #fff;
+}
+
+.offer-card:hover p {
+  color: #f3f3f3;
+}
+
+
+    /* Recent Works Section */
+    .recent-works {
+      padding: 100px 60px;
+      text-align: center;
+      background-color: var(--light-bg);
+    }
+
+    .recent-works h3 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: var(--primary-color);
+      position: relative;
+      display: inline-block;
+    }
+
+    .recent-works h3:after {
+      content: '';
+      position: absolute;
+      width: 50%;
+      height: 3px;
+      background: var(--primary-color);
+      bottom: -10px;
+      left: 25%;
+      border-radius: 10px;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .work-item {
+      background-color: var(--white);
+      border-radius: 10px;
+      padding: 0;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .work-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .work-item-content {
+      padding: 20px;
+    }
+
+    .work-item h4 {
+      margin-top: 0;
+      color: var(--text-color);
+      transition: var(--transition);
+    }
+
+    .work-item p {
+      font-size: 0.95rem;
+      color: #555;
+      margin-top: 8px;
+    }
+
+    .work-item-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(108, 99, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: var(--transition);
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+
+    .work-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    }
+
+    .work-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .work-item:hover .work-item-overlay {
+      opacity: 1;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 30px;
+      background-color: #111;
+      color: #aaa;
+      margin-top: 50px;
+      font-size: 0.9rem;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-icons a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #333;
+      color: white;
+      transition: var(--transition);
+    }
+
+    .social-icons a:hover {
+      background-color: var(--primary-color);
+      transform: translateY(-3px);
+    }
+
+    footer a {
+      color: var(--primary-color);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    footer a:hover {
+      color: var(--secondary-color);
+    }
+
+    /* Floating elements */
+    .floating-elements {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-element {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: float 15s infinite linear;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(-20px) rotate(180deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(0) rotate(360deg);
+        opacity: 0.7;
+      }
+    }
+
+    /* =========================== */
+    /* MOBILE RESPONSIVE QUERIES */
+    /* =========================== */
+
+    /* Large Tablets and Small Laptops */
+    @media (max-width: 1024px) {
+      header {
+        padding: 15px 30px;
+      }
+
+      .hero {
+        padding: 120px 20px;
+      }
+
+      .about-preview, .recent-works {
+        padding: 80px 40px;
+      }
+
+      .works-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+      }
+    }
+
+    /* Tablets */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+      }
+
+      .logo h1 {
+        font-size: 1.2rem;
+      }
+
+      /* Mobile Navigation */
+      nav {
+        width: 100%;
+        order: 3;
+        margin-top: 15px;
+        display: none;
+      }
+
+      nav.active {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 0;
+        background: var(--white);
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: var(--shadow);
+      }
+
+      nav ul li {
+        width: 100%;
+        text-align: center;
+      }
+
+      nav ul li a {
+        display: block;
+        padding: 12px;
+        border-bottom: 1px solid #f0f0f0;
+      }
+
+      nav ul li:last-child a {
+        border-bottom: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+        order: 2;
+      }
+
+      .hero {
+        padding: 100px 20px;
+      }
+
+      .hero h2 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 1.1rem;
+      }
+
+      .taglines {
+        font-size: 1rem;
+      }
+
+      .about-preview, .recent-works {
+        padding: 60px 20px;
+      }
+
+      .about-preview h3, .recent-works h3 {
+        font-size: 1.7rem;
+      }
+
+      .about-preview p {
+        font-size: 1rem;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .work-item {
+        margin: 0 auto;
+        max-width: 400px;
+      }
+
+      .btn {
+        padding: 10px 25px;
+        font-size: 0.9rem;
+      }
+
+      .footer-content {
+        gap: 15px;
+      }
+
+      .social-icons {
+        gap: 10px;
+      }
+
+      .social-icons a {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* Mobile Phones */
+    @media (max-width: 480px) {
+      header {
+        padding: 12px 15px;
+      }
+
+      .logo {
+        gap: 8px;
+      }
+
+      .logo img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .logo h1 {
+        font-size: 1.1rem;
+      }
+
+      .hero {
+        padding: 80px 15px;
+      }
+
+      .hero h2 {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+
+      .hero p {
+        font-size: 1rem;
+        margin-bottom: 20px;
+      }
+
+      .taglines {
+        font-size: 0.9rem;
+        margin-bottom: 20px;
+      }
+
+      .taglines p {
+        margin-bottom: 8px;
+      }
+
+      .about-preview, .recent-works {
+        padding: 50px 15px;
+      }
+
+      .about-preview h3, .recent-works h3 {
+        font-size: 1.5rem;
+      }
+
+      .about-preview p {
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .work-item-content {
+        padding: 15px;
+      }
+
+      .work-item h4 {
+        font-size: 1.1rem;
+      }
+
+      .work-item p {
+        font-size: 0.9rem;
+      }
+
+      .work-item-overlay {
+        padding: 15px;
+      }
+
+      .work-item-overlay h4 {
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+      }
+
+      .work-item-overlay p {
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+      }
+
+      footer {
+        padding: 25px 15px;
+        margin-top: 40px;
+      }
+
+      .footer-content p {
+        font-size: 0.85rem;
+      }
+
+      /* Adjust floating elements for mobile */
+      .floating-element {
+        display: none; /* Hide on very small screens for better performance */
+      }
+
+      .floating-element:nth-child(1),
+      .floating-element:nth-child(4) {
+        display: block; /* Keep only 2 elements for visual balance */
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    /* Very Small Mobile Phones */
+    @media (max-width: 320px) {
+      .hero h2 {
+        font-size: 1.6rem;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+      }
+
+      .btn {
+        padding: 8px 20px;
+        font-size: 0.85rem;
+      }
+
+      .about-preview h3, .recent-works h3 {
+        font-size: 1.3rem;
+      }
+
+      .works-grid {
+        gap: 15px;
+      }
+    }
+
+    /* Landscape Orientation for Mobile */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .hero {
+        padding: 80px 20px;
+      }
+
+      .hero h2 {
+        font-size: 2rem;
+        margin-bottom: 10px;
+      }
+
+      .hero p {
+        font-size: 1rem;
+        margin-bottom: 15px;
+      }
+
+      .taglines {
+        margin-bottom: 20px;
+      }
+
+      .taglines p {
+        margin-bottom: 5px;
+      }
+    }
+
+    /* High-resolution displays */
+    @media (min-resolution: 192dpi) {
+      .logo img {
+        image-rendering: -webkit-optimize-contrast;
+      }
+    }
+
+    /* Reduced motion for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+
+      .hero::before {
+        animation: none;
+      }
+
+      .floating-element {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="IMG/LOGO.jpeg" alt="Innovamind Logo">
+      <h1>Innovamind Technologies</h1>
+    </div>
+
+    <button class="mobile-menu-btn" id="mobileMenuBtn">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <nav id="mainNav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="floating-elements">
+      <div class="floating-element" style="width: 80px; height: 80px; top: 10%; left: 10%;"></div>
+      <div class="floating-element" style="width: 60px; height: 60px; top: 70%; left: 80%; animation-delay: -5s;"></div>
+      <div class="floating-element" style="width: 100px; height: 100px; top: 40%; left: 85%; animation-delay: -10s;"></div>
+      <div class="floating-element" style="width: 50px; height: 50px; top: 80%; left: 15%; animation-delay: -7s;"></div>
+    </div>
+    
+    <div class="hero-content">
+      <h2>Welcome to Innovamind Technologies</h2>
+      <p>Empowering Innovation through Smart Technology Solutions</p>
+      <div class="taglines">
+        <p>"Innovate. Implement. Inspire."</p>
+        <p>"Shaping Smart Minds for Tomorrow."</p>
+        <p>"Where Ideas Turn into Technology."</p>
+      </div>
+      <a href="services.html" class="btn">Explore Our Services</a>
+    </div>
+  </section>
+
+  <section class="about-preview">
+    <h3>Who We Are</h3>
+    <p>At Innovamind Technologies, we believe in transforming ideas into impactful digital experiences. 
+       From web development to AI-driven innovations, we help businesses grow with creativity, logic, 
+       and smart technology solutions.</p>
+  </section>
+<section class="domains" id="domains">
+  <h2 class="section-title">Our Domains</h2>
+  <p class="section-subtitle">We specialize in a wide range of modern technologies.</p>
+
+  <div class="domain-container">
+    <div class="domain-card">
+      <i class="fa-solid fa-brain"></i>
+      <h3>Artificial Intelligence</h3>
+      <p>Building intelligent systems that think, learn, and adapt to complex data.</p>
+    </div>
+
+    <div class="domain-card">
+      <i class="fa-solid fa-robot"></i>
+      <h3>Machine Learning</h3>
+      <p>Empowering businesses with predictive models and smart automation.</p>
+    </div>
+
+    <div class="domain-card">
+      <i class="fa-brands fa-python"></i>
+      <h3>Python Development</h3>
+      <p>Scalable, secure, and efficient Python-based software solutions.</p>
+    </div>
+
+    <div class="domain-card">
+      <i class="fa-brands fa-php"></i>
+      <h3>PHP Development</h3>
+      <p>Dynamic, high-performance web applications built on PHP frameworks.</p>
+    </div>
+
+    <div class="domain-card">
+      <i class="fa-solid fa-microchip"></i>
+      <h3>Internet of Things (IoT)</h3>
+      <p>Connecting devices and data to create smarter environments and systems.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======== WHAT WE OFFER SECTION ======== -->
+<section class="offers" id="offers">
+  <h2 class="section-title">What We Offer</h2>
+  <p class="section-subtitle">Empowering learners and innovators through hands-on opportunities and resources.</p>
+
+  <div class="offer-container">
+    <div class="offer-card">
+      <i class="fa-solid fa-laptop-code"></i>
+      <h3>Internships</h3>
+      <p>Gain real-world experience working on live projects guided by professionals. Learn, build, and grow with us.</p>
+    </div>
+
+    <div class="offer-card">
+      <i class="fa-solid fa-award"></i>
+      <h3>Internship Certificates</h3>
+      <p>Receive an officially verified certificate recognizing your skills and contributions after internship completion.</p>
+    </div>
+
+    <div class="offer-card">
+      <i class="fa-solid fa-file-lines"></i>
+      <h3>Project Documentation</h3>
+      <p>We provide end-to-end documentation support for academic and professional projects — clear, precise, and submission-ready.</p>
+    </div>
+
+    <div class="offer-card">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <h3>Workshops & Training</h3>
+      <p>Join our hands-on sessions and get trained in the latest technologies like AI, IoT, and Cloud Computing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======== PRICING SECTION ======== -->
+<section class="pricing" id="pricing">
+  <h2 class="section-title">Our Pricing Plans</h2>
+  <p class="section-subtitle">Flexible plans designed to fit your learning and project needs.</p>
+
+  <div class="pricing-container">
+    <!-- Basic Plan -->
+    <div class="price-card">
+      <h3>Basic</h3>
+      <div class="price"><span>₹</span>499</div>
+      <ul>
+        <li>1-Week Internship</li>
+        <li>Participation Certificate</li>
+        <li>Email Support</li>
+      </ul>
+      <a href="#contact" class="price-btn">Get Started</a>
+    </div>
+
+    <!-- Standard Plan -->
+    <div class="price-card popular">
+      <h3>Standard</h3>
+      <div class="price"><span>₹</span>1500</div>
+      <ul>
+        <li>Projects Starts with Just 1500</li>
+        <li>Internship Certificate</li>
+        <li>Project Guidance</li>
+        <li>Chat Support</li>
+      </ul>
+      <a href="#contact" class="price-btn">contact Now</a>
+    </div>
+
+    <!-- Premium Plan -->
+    <div class="price-card">
+      <h3>Premium</h3>
+      <div class="price"><span>₹</span> 150</div>
+      <ul>
+        <li>documentation starts with 150 </li>
+        <!-- <li>Live Project Documentation</li> -->
+        <!-- <li>Advanced Training Sessions</li> -->
+        <!-- <li>Priority Support</li> -->
+      </ul>
+      <a href="#contact" class="price-btn">contact Now</a>
+    </div>
+  </div>
+</section>
+
+
+  <section class="recent-works">
+    <h3>Our Recent Works</h3>
+    <div class="works-grid">
+      <div class="work-item">
+        <img src="img\images.jpeg" alt="Project 1">
+        <div class="work-item-content">
+          <h4>Value Added Course Management System.</h4>
+          <p>Used by Colleges and universities</p>
+        </div>
+        <div class="work-item-overlay">
+          <h4>Value Added Course Management System </h4>
+          <p>Used for Making Student Reports and Managing Student Dashboards</p>
+          <!-- <a href="#" class="btn" style="margin-top: 15px;">View Details</a> -->
+        </div>
+      </div>
+      <div class="work-item">
+        <img src="img\pro2.jpg" alt="Project 2">
+        <div class="work-item-content">
+          <h4>College Canteen Automation System</h4>
+          <p>A complete digital canteen management platform designed for colleges.</p>
+        </div>
+        <div class="work-item-overlay">
+          <h4>College Canteen Automation System (Django + MySQL)</h4>
+          <p>A complete digital canteen management platform designed for colleges. It includes Admin, Chef, and Student modules. Students can place food orders online, track order status, and receive notifications..</p>
+          <!-- <a href="#" class="btn" style="margin-top: 15px;">View Details</a> -->
+        </div>
+      </div>
+      <div class="work-item">
+        <img src="img\pro3.jpg" alt="Project 3">
+        <div class="work-item-content">
+          <h4>Steganography</h4>
+          <p>A security-focused application that hides sensitive text or data inside images using dynamic encryption keys.</p>
+        </div>
+        <div class="work-item-overlay">
+          <h4>Steganography with Dynamic Keys Encryption</h4>
+          <p>A security-focused application that hides sensitive text or data inside images using dynamic encryption keys.Even if the image is exposed, the data inside remains unreadable.</p>
+          <!-- <a href="#" class="btn" style="margin-top: 15px;">View Details</a> -->
+        </div>
+      </div>
+      <div class="work-item">
+        <img src="img\pro4.jpg" alt="Project 4">
+        <div class="work-item-content">
+          <h4>Cloud-Based Billing System</h4>
+          <p>A scalable cloud billing solution with Admin, Staff, and Customer roles.</p>
+        </div>
+        <div class="work-item-overlay">
+          <h4>Cloud-Based Billing System (Multi-Role Access)</h4>
+          <p>A scalable cloud billing solution with Admin, Staff, and Customer roles. It supports invoice creation, GST-ready billing, inventory tracking, online payments, and data analytics. Since it runs on the cloud, businesses can access it anytime, from anywhere, ensuring smooth operations.</p>
+          <!-- <a href="#" class="btn" style="margin-top: 15px;">View Details</a> -->
+        </div>
+      </div>
+    </div>
+    <br>
+    <a href="portfolio.html" class="btn">View All Projects</a>
+  </section>
+<!-- ======== DOMAINS SECTION ======== -->
+
+
+  <footer>
+    <div class="footer-content">
+      <div class="social-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+      <p>© 2025 Innovamind Technologies | All Rights Reserved</p>
+      <p><a href="mailto:innovamindtechnologies">innovamindtechnologies</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mainNav = document.getElementById('mainNav');
+      const navLinks = document.querySelectorAll('nav a');
+
+      // Toggle mobile menu
+      mobileMenuBtn.addEventListener('click', function() {
+        mainNav.classList.toggle('active');
+        const icon = this.querySelector('i');
+        if (mainNav.classList.contains('active')) {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-times');
+        } else {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      });
+
+      // Close mobile menu when clicking on links
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          if (window.innerWidth <= 768) {
+            mainNav.classList.remove('active');
+            mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+            mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+          }
+        });
+      });
+
+      // Close mobile menu when clicking outside
+      document.addEventListener('click', function(event) {
+        if (window.innerWidth <= 768 && 
+            !event.target.closest('nav') && 
+            !event.target.closest('.mobile-menu-btn') &&
+            mainNav.classList.contains('active')) {
+          mainNav.classList.remove('active');
+          mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+          mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+        }
+      });
+
+      // Add scroll animation for sections
+      const sections = document.querySelectorAll('.about-preview, .recent-works');
+      
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver(function(entries, observer) {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+      
+      sections.forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(20px)';
+        section.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+        observer.observe(section);
+      });
+
+      // Handle window resize
+      window.addEventListener('resize', function() {
+        if (window.innerWidth > 768) {
+          mainNav.classList.remove('active');
+          mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+          mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
